@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HardYard — The Operating System for Trades</title>
+<meta name="description" content="Free app for UK tradespeople. Protect your tools, use 15 trade calculators and stay safe on site. No download needed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HardYard — The Operating System for Trades">
+<meta property="og:description" content="Free app for UK tradespeople. Protect your tools, use 15 trade calculators and stay safe on site. No download needed.">
+<meta property="og:url" content="https://hardyard-hq.github.io/hardyard-website/">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -89,13 +94,13 @@
 
   /* ── HERO ── */
   .hero {
-    min-height: 100vh;
+    min-height: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 120px 24px 80px;
+    padding: 104px 24px 64px;
     position: relative;
     overflow: hidden;
   }
@@ -167,7 +172,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: 2px;
     color: var(--cyan);
     text-transform: uppercase;
     margin-bottom: 20px;
@@ -191,7 +196,7 @@
 
   .hero-sub {
     font-size: 16px;
-    color: #999;
+    color: #c4c4c4;
     max-width: 420px;
     line-height: 1.6;
     margin-bottom: 40px;
@@ -260,9 +265,9 @@
     max-width: 700px;
     margin: 0 auto;
     display: flex;
-    justify-content: space-around;
-    gap: 20px;
-    flex-wrap: wrap;
+    justify-content: center;
+    gap: 64px;
+    flex-wrap: nowrap;
   }
 
   .stat {
@@ -278,9 +283,9 @@
   }
 
   .stat-label {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 2px;
+    font-size: 12px;
+    color: #aaaaaa;
+    letter-spacing: 1px;
     text-transform: uppercase;
     margin-top: 4px;
   }
@@ -296,7 +301,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: 2px;
     color: var(--cyan);
     text-transform: uppercase;
     margin-bottom: 12px;
@@ -315,7 +320,7 @@
 
   .section-body {
     font-size: 15px;
-    color: #888;
+    color: #b0b0b0;
     line-height: 1.7;
     margin-bottom: 48px;
   }
@@ -374,6 +379,10 @@
   .card-wrap:nth-child(4)::before { animation-delay: -3s; }
   .card-wrap:nth-child(5)::before { animation-delay: -0.5s; }
   .card-wrap:nth-child(6)::before { animation-delay: -1.5s; }
+  .card-wrap:nth-child(7)::before { animation-delay: -2.5s; }
+
+  /* Odd card out (Digital ID Wallet) spans the full row */
+  .modules-grid .card-wrap:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   .module-card {
     position: relative;
@@ -399,8 +408,8 @@
   }
 
   .module-desc {
-    font-size: 11px;
-    color: #666;
+    font-size: 12px;
+    color: #a8a8a8;
     line-height: 1.5;
     margin-bottom: 14px;
   }
@@ -469,7 +478,7 @@
 
   .step-desc {
     font-size: 13px;
-    color: #666;
+    color: #a8a8a8;
     line-height: 1.6;
   }
 
@@ -519,7 +528,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     color: var(--cyan);
     border: 1px solid var(--cyan);
     padding: 6px 16px;
@@ -541,7 +550,7 @@
 
   .free-sub {
     font-size: 15px;
-    color: #777;
+    color: #b0b0b0;
     max-width: 380px;
     margin: 0 auto 36px;
     line-height: 1.6;
@@ -568,6 +577,7 @@
 
   .footer-socials {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 16px;
     margin-bottom: 20px;
@@ -577,8 +587,8 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 2px;
-    color: #444;
+    letter-spacing: 1px;
+    color: #a0a0a0;
     text-decoration: none;
     text-transform: uppercase;
     transition: color 0.2s;
@@ -588,22 +598,26 @@
 
   .footer-manifesto {
     font-size: 12px;
-    color: #555;
-    letter-spacing: 2px;
+    color: #a0a0a0;
+    letter-spacing: 1px;
     text-transform: uppercase;
     margin-bottom: 12px;
   }
 
   .footer-copy {
-    font-size: 11px;
-    color: #444;
+    font-size: 13px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   /* ── SCROLL REVEAL ── */
   .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
   }
 
   .reveal.visible {
@@ -611,12 +625,16 @@
     transform: translateY(0);
   }
 
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-  .reveal-delay-5 { transition-delay: 0.5s; }
-  .reveal-delay-6 { transition-delay: 0.6s; }
+  .reveal-delay-1 { transition-delay: 0.04s; }
+  .reveal-delay-2 { transition-delay: 0.08s; }
+  .reveal-delay-3 { transition-delay: 0.12s; }
+  .reveal-delay-4 { transition-delay: 0.16s; }
+  .reveal-delay-5 { transition-delay: 0.2s; }
+  .reveal-delay-6 { transition-delay: 0.24s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
 
   /* ── TICKER ── */
   .ticker {
@@ -850,7 +868,7 @@
 
   .quote-trade {
     font-size: 11px;
-    color: #444;
+    color: #a0a0a0;
     margin-top: 2px;
   }
 
@@ -889,7 +907,7 @@
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
-    color: #666;
+    color: #a8a8a8;
     text-transform: uppercase;
   }
 
@@ -922,7 +940,7 @@
     font-size: 16px;
     font-weight: 900;
     letter-spacing: 1px;
-    color: #333;
+    color: #8a8a8a;
     text-transform: uppercase;
   }
 
@@ -930,7 +948,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     padding: 4px 10px;
     border-radius: 3px;
     text-transform: uppercase;
@@ -971,7 +989,7 @@
     <img src="logo.png" alt="HardYard" class="nav-shield" style="width:40px; height:40px; object-fit:contain;">
     <div class="nav-logo-text"><span>HARD</span><span>YARD</span>™</div>
   </a>
-  <a href="faq.html" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:2px; color:#666; text-decoration:none; margin-right:16px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#666'">FAQ</a>
+  <a href="faq.html" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:1px; color:#b0b0b0; text-decoration:none; margin-right:16px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#b0b0b0'">FAQ</a>
   <a href="https://hardyard-hq.github.io/Hardyard_pro/" class="nav-cta" target="_blank">OPEN APP</a>
 </nav>
 
@@ -980,7 +998,7 @@
   <div class="hero-bg"></div>
   <div class="sparks" id="sparks"></div>
 
-  <div class="hero-eyebrow reveal">Built for anyone who grafts</div>
+  <div class="hero-eyebrow reveal">Free app for UK trades</div>
 
   <h1 class="hero-title reveal">
     <span class="line1">The Operating</span>
@@ -990,7 +1008,7 @@
 
   <p class="hero-sub reveal">
     Protect your tools. Record your jobs. Stay safe on site.<br>
-    <strong>For trades, DIYers, and everyone in between.</strong>
+    <strong>Free. No download. Works on your phone.</strong>
   </p>
 
   <div class="hero-btns reveal">
@@ -1038,14 +1056,6 @@
     <div class="stat reveal reveal-delay-2">
       <div class="stat-num">15</div>
       <div class="stat-label">Calculators</div>
-    </div>
-    <div class="stat reveal reveal-delay-3">
-      <div class="stat-num">🌍</div>
-      <div class="stat-label">Built for trades</div>
-    </div>
-    <div class="stat reveal reveal-delay-4">
-      <div class="stat-num">2026</div>
-      <div class="stat-label">Launched</div>
     </div>
   </div>
 </div>
@@ -1351,13 +1361,13 @@
   </div>
   <div class="footer-manifesto">Built by the graft. Protected by the shield.</div>
   <div style="margin-bottom:12px;">
-    <a href="faq.html" style="font-family:'Barlow Condensed',sans-serif; font-size:11px; color:#444; text-decoration:none; letter-spacing:2px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#444'">FAQ</a>
-    <span style="color:#222; margin:0 10px;">·</span>
-    <a href="privacy-policy.html" style="font-family:'Barlow Condensed',sans-serif; font-size:11px; color:#444; text-decoration:none; letter-spacing:2px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#444'">Privacy Policy</a>
-    <span style="color:#222; margin:0 10px;">·</span>
-    <a href="terms-of-service.html" style="font-family:'Barlow Condensed',sans-serif; font-size:11px; color:#444; text-decoration:none; letter-spacing:2px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#444'">Terms of Service</a>
-    <span style="color:#222; margin:0 10px;">·</span>
-    <a href="mailto:hello@hardyardhq.com" style="font-family:'Barlow Condensed',sans-serif; font-size:11px; color:#444; text-decoration:none; letter-spacing:2px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#444'">Contact</a>
+    <a href="faq.html" style="font-family:'Barlow Condensed',sans-serif; font-size:13px; color:#a0a0a0; text-decoration:none; letter-spacing:1px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#a0a0a0'">FAQ</a>
+    <span style="color:#555; margin:0 10px;">·</span>
+    <a href="privacy-policy.html" style="font-family:'Barlow Condensed',sans-serif; font-size:13px; color:#a0a0a0; text-decoration:none; letter-spacing:1px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#a0a0a0'">Privacy Policy</a>
+    <span style="color:#555; margin:0 10px;">·</span>
+    <a href="terms-of-service.html" style="font-family:'Barlow Condensed',sans-serif; font-size:13px; color:#a0a0a0; text-decoration:none; letter-spacing:1px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#a0a0a0'">Terms of Service</a>
+    <span style="color:#555; margin:0 10px;">·</span>
+    <a href="mailto:hello@hardyardhq.com" style="font-family:'Barlow Condensed',sans-serif; font-size:13px; color:#a0a0a0; text-decoration:none; letter-spacing:1px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#a0a0a0'">Contact</a>
   </div>
   <div class="footer-copy">© 2026 HardYard — All Rights Reserved · hello@hardyardhq.com · ICO Registered: ZC169893</div>
   <div class="footer-copy" style="margin-top:8px;">® HardYard is a registered trademark. UK Trade Mark No. UK00004398642. Classes 9 and 42 — Mobile apps, platform software, platform development and hosting services. Registered 18 September 2026.</div>
@@ -1438,7 +1448,7 @@
         e.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0, rootMargin: '0px 0px 20% 0px' });
 
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
