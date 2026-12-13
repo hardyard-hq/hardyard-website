@@ -8,7 +8,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="HardYard — The Operating System for Trades">
 <meta property="og:description" content="Free app for UK tradespeople. Protect your tools, use 15 trade calculators and stay safe on site. No download needed.">
-<meta property="og:url" content="https://hardyard-hq.github.io/hardyard-website/">
+<meta property="og:url" content="https://hardyardhq.com/">
+<meta property="og:image" content="https://hardyardhq.com/logo.png">
+<meta name="twitter:card" content="summary">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -69,6 +71,7 @@
 
   .nav-logo-text span:first-child { color: #fff; }
   .nav-logo-text span:last-child { color: var(--orange); }
+  .nav-logo-text span:last-of-type { color: var(--orange); }
 
   .nav-shield {
     width: 36px;
@@ -574,6 +577,14 @@
 
   .footer-logo span:first-child { color: #fff; }
   .footer-logo span:last-child { color: var(--orange); }
+  .footer-logo span:last-of-type { color: var(--orange); }
+
+  .logo-tm {
+    color: #fff;
+    font-size: 0.5em;
+    vertical-align: super;
+    line-height: 0;
+  }
 
   .footer-socials {
     display: flex;
@@ -987,7 +998,7 @@
 <nav>
   <a href="#" class="nav-logo">
     <img src="logo.png" alt="HardYard" class="nav-shield" style="width:40px; height:40px; object-fit:contain;">
-    <div class="nav-logo-text"><span>HARD</span><span>YARD</span>™</div>
+    <div class="nav-logo-text"><span>HARD</span><span>YARD</span><sup class="logo-tm">™</sup></div>
   </a>
   <a href="faq.html" style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:1px; color:#b0b0b0; text-decoration:none; margin-right:16px; text-transform:uppercase;" onmouseover="this.style.color='#00D4FF'" onmouseout="this.style.color='#b0b0b0'">FAQ</a>
   <a href="https://hardyard-hq.github.io/Hardyard_pro/" class="nav-cta" target="_blank">OPEN APP</a>
@@ -1351,7 +1362,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo"><span>HARD</span><span>YARD</span>™</div>
+  <div class="footer-logo"><span>HARD</span><span>YARD</span><sup class="logo-tm">™</sup></div>
   <div class="footer-socials">
     <a href="https://instagram.com/hardyardhq" target="_blank">Instagram @hardyardhq</a>
     <a href="https://tiktok.com/@hardyardhq" target="_blank">TikTok @hardyardhq</a>
