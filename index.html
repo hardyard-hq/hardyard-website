@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HardYard — The Operating System for Trades</title>
+<title>HardYard | Your tools, jobs and sums. One free app.</title>
 <script src="analytics.js" defer></script>
-<meta name="description" content="Free app for UK tradespeople. Protect your tools, use 15 trade calculators and stay safe on site. No download needed.">
+<meta name="description" content="Free app for UK tradespeople. Protect your tools, use 15 trade calculators and stay safe on site. No app store needed.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HardYard — The Operating System for Trades">
-<meta property="og:description" content="Free app for UK tradespeople. Protect your tools, use 15 trade calculators and stay safe on site. No download needed.">
+<meta property="og:title" content="HardYard | Your tools, jobs and sums. One free app.">
+<meta property="og:description" content="Free app for UK tradespeople. Protect your tools, use 15 trade calculators and stay safe on site. No app store needed.">
 <meta property="og:url" content="https://hardyardhq.com/">
 <meta property="og:image" content="https://hardyardhq.com/logo.png">
 <meta name="twitter:card" content="summary">
@@ -991,9 +991,97 @@
     animation-duration: 1.5s;
   }
 
+  /* ── PHOTO BACKGROUND ── */
+  /* A fixed layer, not background-attachment: fixed, which is broken on iPhone.
+     Only opacity animates, so scrolling stays smooth. */
+  .photo-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh; /* no jump when the phone's address bar hides */
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Dark layer that fades the photos so the text stays readable */
+  .photo-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.64);
+  }
+
+  .photo-bg-img {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  /* 12s loop, 4s per photo. The van sits underneath and the others fade over it. */
+  .photo-bg-van { background-image: url('bg-van.jpg'); }
+  .photo-bg-man { background-image: url('bg-man.jpg'); opacity: 0; will-change: opacity; animation: photo-man 12s linear infinite; }
+  .photo-bg-skip { background-image: url('bg-skip.jpg'); opacity: 0; will-change: opacity; animation: photo-skip 12s linear infinite; }
+
+  @keyframes photo-man {
+    0%, 20.8% { opacity: 0; }
+    33.3%, 67% { opacity: 1; }
+    67.1%, 100% { opacity: 0; }
+  }
+
+  @keyframes photo-skip {
+    0%, 54.2% { opacity: 0; }
+    66.7%, 87.5% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Reduced motion: just the van, standing still */
+  @media (prefers-reduced-motion: reduce) {
+    .photo-bg-man, .photo-bg-skip { display: none; animation: none; }
+  }
+
+  /* ── SEE-THROUGH FEATURE BOXES ── */
+  .card-wrap::after { background: rgba(15,15,15,0.72); }
+
+  /* Cut the glow down to its edge, so it doesn't show through the box */
+  .card-wrap::before {
+    padding: 4px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  /* ── KEEP FAINT DETAILS VISIBLE OVER THE PHOTOS ── */
+  .step-num { color: var(--orange); }
+  .btn-secondary { border-color: #777; }
+
+  /* Lighter small text, so it stays readable on the brighter photos */
+  .hero-sub, .section-body, .step-desc, .free-sub { color: #dcdcdc; }
+
+  /* ── HEADLINE COLOURS: last line orange, the rest white ── */
+  .hero-title .line2 { color: #fff; }
+  .hero-title .line3 { color: var(--orange); }
+
+  /* ── APP SCREENSHOT UNDER THE BUTTONS ── */
+  .hero { padding-bottom: 0; }
+  .spark { animation-fill-mode: backwards; } /* hide each spark until it takes off */
+  .phone-section { padding-top: 48px; overflow: visible; }
+
 </style>
 </head>
 <body>
+
+<!-- PHOTO BACKGROUND -->
+<div class="photo-bg" aria-hidden="true">
+  <div class="photo-bg-img photo-bg-van"></div>
+  <div class="photo-bg-img photo-bg-man"></div>
+  <div class="photo-bg-img photo-bg-skip"></div>
+</div>
 
 <!-- NAVBAR -->
 <nav>
@@ -1013,14 +1101,14 @@
   <div class="hero-eyebrow reveal">Free app for UK trades</div>
 
   <h1 class="hero-title reveal">
-    <span class="line1">The Operating</span>
-    <span class="line2">System</span>
-    <span class="line3">for trades</span>
+    <span class="line1">Your tools,</span>
+    <span class="line2">jobs and sums.</span>
+    <span class="line3">One free app.</span>
   </h1>
 
   <p class="hero-sub reveal">
     Protect your tools. Record your jobs. Stay safe on site.<br>
-    <strong>Free. No download. Works on your phone.</strong>
+    <strong>Free. No app store needed. Add it to your home screen.</strong>
   </p>
 
   <div class="hero-btns reveal">
@@ -1028,49 +1116,6 @@
     <a href="#modules" class="btn-secondary">SEE WHAT'S INSIDE</a>
   </div>
 </section>
-
-<!-- TICKER -->
-<div class="ticker-wrapper">
-  <div class="grinder-sparks" id="grinder-sparks"></div>
-  <div class="ticker">
-  <div class="ticker-track">
-    <span class="ticker-item">Groundworkers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Landscapers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Electricians</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Plumbers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Builders</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Roofers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Plasterers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Joiners</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Tilers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Painters</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Groundworkers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Landscapers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Electricians</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Plumbers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Builders</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Roofers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Plasterers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Joiners</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Tilers</span><span class="ticker-item ticker-dot">·</span>
-    <span class="ticker-item">Painters</span><span class="ticker-item ticker-dot">·</span>
-  </div>
-</div>
-</div>
-
-<!-- STATS -->
-<div class="stats">
-  <div class="stats-inner">
-    <div class="stat reveal reveal-delay-1">
-      <div class="stat-num">7</div>
-      <div class="stat-label">Modules</div>
-    </div>
-    <div class="stat reveal reveal-delay-2">
-      <div class="stat-num">15</div>
-      <div class="stat-label">Calculators</div>
-    </div>
-  </div>
-</div>
 
 <!-- PHONE MOCKUP -->
 <div class="phone-section">
@@ -1148,6 +1193,49 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrapper">
+  <div class="grinder-sparks" id="grinder-sparks"></div>
+  <div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Groundworkers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Landscapers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Electricians</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Plumbers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Builders</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Roofers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Plasterers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Joiners</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Tilers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Painters</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Groundworkers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Landscapers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Electricians</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Plumbers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Builders</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Roofers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Plasterers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Joiners</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Tilers</span><span class="ticker-item ticker-dot">·</span>
+    <span class="ticker-item">Painters</span><span class="ticker-item ticker-dot">·</span>
+  </div>
+</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat reveal reveal-delay-1">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Modules</div>
+    </div>
+    <div class="stat reveal reveal-delay-2">
+      <div class="stat-num">15</div>
+      <div class="stat-label">Calculators</div>
     </div>
   </div>
 </div>
@@ -1236,14 +1324,14 @@
       <div class="step-num">01</div>
       <div class="step-content">
         <div class="step-title">Open the app</div>
-        <div class="step-desc">No download needed. HardYard runs in your browser — just open the link and register in seconds.</div>
+        <div class="step-desc">No app store needed. Open the link in your browser, register in seconds, then add HardYard to your home screen.</div>
       </div>
     </div>
     <div class="step reveal">
       <div class="step-num">02</div>
       <div class="step-content">
         <div class="step-title">Register your tools</div>
-        <div class="step-desc">Scan serial numbers with your camera, add photos and values. Your gear is protected from day one.</div>
+        <div class="step-desc">Add serial numbers, photos and values. Your gear is protected from day one.</div>
       </div>
     </div>
     <div class="step reveal">
@@ -1252,22 +1340,6 @@
         <div class="step-title">Run your jobs</div>
         <div class="step-desc">Create jobs, tag tools and vault records, use the site calculators. Everything linked, everything saved.</div>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- BETA QUOTES -->
-<div class="quotes-section">
-  <div class="section-eyebrow reveal">Beta testers say</div>
-  <h2 class="section-title reveal">Real lads.<br><span>Real feedback.</span></h2>
-  <div class="quotes-grid">
-    <div class="quote-card reveal">
-      <div class="quote-text">"The measuring tools are spot on, and getting an instant materials list saves so much graft. Being able to link those measurements directly to a specific job is brilliant. Having the calendar to log start dates and job duration, plus the tool scanner to protect your gear — HardYard has everything you need on site."</div>
-      <div class="quote-author">Lukasz G.</div>
-    </div>
-    <div class="quote-card reveal">
-      <div class="quote-text">"If you're on site, you need this app. The measuring tools are top quality, the materials list saves you doing the mental math, and the tool scanner gives you peace of mind for your gear. Can't fault it."</div>
-      <div class="quote-author">Gary H.</div>
     </div>
   </div>
 </div>
